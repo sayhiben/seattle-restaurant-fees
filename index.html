@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seattle restaurant “junk fees”</title>
+  <meta name="description" content="A sourced list of Seattle restaurant surcharges, card fees, takeout charges and service fees reported over six years.">
+  <style>
+    :root { color-scheme: light; --paper: #faf8f2; --ink: #192e2c; --muted: #52625e; --line: #c5cdc2; --accent: #07544c; --wash: #edf2e9; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 100%/1.55 "Source Sans 3", "Segoe UI", Arial, sans-serif; }
+    .wrap { width: min(74rem, 100% - clamp(2rem, 8vw, 8rem)); margin-inline: auto; }
+    h1, h2, h3 { margin: 0; text-wrap: balance; }
+    h1, h2 { font-family: "Source Serif 4", "Georgia", serif; }
+    h1 { max-width: 16em; font-size: clamp(2.6rem, 6.3vw, 5.1rem); letter-spacing: -.055em; line-height: 1.04; }
+    h2 { font-size: clamp(1.75rem, 3.1vw, 2.65rem); letter-spacing: -.04em; line-height: 1.13; }
+    h3 { font-size: 1.15rem; letter-spacing: -.025em; line-height: 1.24; }
+    p { margin: 0; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .16em; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 3px solid #ac5d22; outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    header { border-top: .45rem solid var(--accent); padding: clamp(2rem, 5vw, 4.2rem) 0 1.8rem; }
+    .range, .date { color: var(--muted); font: 600 .79rem/1.45 "IBM Plex Mono", Consolas, monospace; }
+    .range { margin-bottom: .85rem; }
+    .intro { max-width: 49rem; margin-top: 1.2rem; font-size: clamp(1.03rem, 2vw, 1.23rem); }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: end; justify-content: space-between; border-block: 1px solid var(--line); padding: .95rem 0; }
+    nav { display: flex; flex-wrap: wrap; gap: .35rem 1.05rem; }
+    nav a { font-weight: 600; }
+    .find { display: grid; gap: .15rem; min-width: min(15rem, 100%); }
+    .find label { color: var(--muted); font-size: .8rem; font-weight: 600; }
+    input { min-width: 0; width: 100%; padding: .45rem .6rem; border: 1px solid #83968c; border-radius: .2rem; background: #fffefa; color: var(--ink); font: inherit; font-size: 1rem; }
+    #matches { margin-top: 1rem; color: var(--muted); }
+    .group { margin-top: clamp(2.2rem, 4vw, 3.5rem); scroll-margin-top: 1rem; }
+    .group h2 { padding-bottom: .75rem; border-bottom: 2px solid var(--accent); }
+    .entries, .sources { list-style: none; padding: 0; margin: 0; }
+    .entry { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .82fr) minmax(0, 2.6fr); gap: 1.25rem; padding: 1.3rem 0; border-bottom: 1px solid var(--line); }
+    .place p, .fee span { display: block; color: var(--muted); margin-top: .27rem; font-size: .93rem; line-height: 1.35; }
+    .fee strong { display: block; color: var(--accent); font: 700 clamp(1.15rem, 1.8vw, 1.46rem)/1.2 "IBM Plex Mono", Consolas, monospace; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+    .date { margin-bottom: .25rem; }
+    .sources { display: flex; flex-wrap: wrap; gap: .2rem 1rem; margin-top: .44rem; font-size: .9rem; }
+    footer { margin: 2.6rem 0 0; padding: 1.6rem 0 2rem; background: var(--wash); }
+    footer p { max-width: 65rem; }
+    footer strong { color: var(--accent); }
+    @media (max-width: 55rem) {
+      .entry { grid-template-columns: 1fr minmax(7rem, .65fr); gap: .65rem 1rem; }
+      .evidence { grid-column: 1 / -1; }
+      .fee { text-align: right; }
+    }
+    @media (max-width: 38rem) {
+      .wrap { width: calc(100% - 2rem); }
+      .find { width: 100%; }
+      .entry { padding-block: 1.12rem; }
+    }
+    @media print {
+      body { color: #111; background: white; font-size: 10pt; }
+      .wrap { width: 100%; }
+      header { padding: .3rem 0 .7rem; }
+      h1 { font-size: 30pt; }
+      h2 { font-size: 18pt; }
+      .toolbar, #matches { display: none; }
+      .group { margin-top: 1.2rem; }
+      .group[hidden], .entry[hidden] { display: revert !important; }
+      .group h2 { break-after: avoid; }
+      .entry { display: grid; grid-template-columns: 1fr .75fr 2.25fr; gap: .8rem; break-inside: avoid; padding: .55rem 0; }
+      .entry[hidden] { display: grid !important; }
+      .evidence { grid-column: auto; }
+      .fee { text-align: left; }
+      footer { background: white; padding: .4rem 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <p class="range">December 13, 2020 – December 13, 2026</p>
+    <h1>Seattle restaurant “junk fees”</h1>
+    <p class="intro">A $3 line on a noodle pickup. An 8.5% fee on a pub tab. Here’s what 31 Seattle restaurants added to the bill, when diners saw it, and where the money went when the restaurant explained it. Rates are dated and can change.</p>
+  </header>
+  <main class="wrap">
+    <div class="toolbar">
+      <nav aria-label="Fee categories"><a href="#surcharges">House surcharges</a>
+        <a href="#card-takeout">Card &amp; takeout</a>
+        <a href="#service">Service &amp; tipping</a>
+        <a href="#changed">Changed or ended</a></nav>
+      <div class="find" hidden><label for="filter">Find a restaurant, fee or neighborhood</label><input id="filter" type="search" autocomplete="off"></div>
+    </div>
+    <p id="matches" role="status" aria-live="polite"></p>
+    <section class="group" id="surcharges" aria-labelledby="surcharges-title">
+      <h2 id="surcharges-title">House surcharges</h2>
+      <ul class="entries">
+        <li class="entry">
+          <div class="place"><h3>Blarney Stone Pub &amp; Restaurant</h3><p>First Avenue near Pike Place Market</p></div>
+          <div class="fee"><strong>8.5%</strong><span>Seattle Living Wage Fee</span></div>
+          <div class="evidence"><p class="date">December 2026</p><p>The receipt in the original r/Seattle post shows a $9.79 fee and a separate $11.91 sales tax line. The diner said they first saw the fee when the bill arrived.</p>
+            <ul class="sources" aria-label="Sources for Blarney Stone Pub &amp; Restaurant"><li><a href="https://i.redd.it/ngjork7d6g6i1.jpeg">Receipt photo</a></li><li><a href="https://www.reddit.com/r/Seattle/comments/1ygfj1k/blarney_stone_pub_seattle_living_wage_tax/">Original r/Seattle post</a></li></ul>
+          </div>
+        </li>
+        <li class="entry">
+          <div class="place"><h3>Alder &amp; Ash</h3><p>Downtown</p></div>
+          <div class="fee"><strong>4%</strong><span>Operating costs</span></div>
+          <div class="evidence"><p class="date">November 2024</p><p>A Seattle Restaurant Week diner spotted the surcharge on the menu. Alder &amp; Ash says it keeps the full amount to cover goods and other non-labor costs.</p>
+            <ul class="sources" aria-label="Sources for Alder &amp; Ash"><li><a href="https://www.alderandashsea.com/menus/">Restaurant menu</a></li><li><a href="https://www.reddit.com/r/Seattle/comments/1gljgvv/">Diner discussion</a></li></ul>
+          </div>
+        </li>
+        <li class="entry">
+          <div class="place"><h3>All Water Seafood &amp; Oyster Bar</h3><p>Downtown</p></div>
+          <div class="fee"><strong>5%</strong><span>Benefits surcharge</span></div>
+          <div class="evidence"><p class="date">January 2023</p><p>The lunch menu applied 5% to every check. It said the restaurant put the money toward benefits and did not pay it out directly to staff.</p>
+            <ul class="sources" aria-label="Sources for All Water Seafood &amp; Oyster Bar"><li><a href="https://static1.squarespace.com/static/62fbf5463ae7801f4123e02a/t/63dadc119945f56bd52f85b8/1675287572762/All%2BWater%2BLunch%2BMenu_Jan2023.pdf">January lunch menu (PDF)</a></li></ul>
+          </div>
+        </li>
+        <li class="entry">
+          <div class="place"><h3>Bad Albert’s Tap &amp; Grill</h3><p>Ballard</p></div>
+          <div class="fee"><strong>10%</strong><span>Inflation fee</span></div>
+          <div class="evidence"><p class="date">May 2022</p><p>A diner who went out for burgers reported a 10% inflation fee on the bill and identified Bad Albert’s in an edit.</p>
+            <ul class="sources" aria-label="Sources for Bad Albert’s Tap &amp; Grill"><li><a href="https://www.reddit.com/r/Seattle/comments/ulykp3/10_inflation_fee_tacked_onto_restaurant_charge/">Diner’s post and edit</a></li></ul>
+          </div>
+        </li>
+        <li class="entry">
+          <div class="place"><h3>Brimmer &amp; Heeltap</h3><p>Ballard</p></div>
+          <div class="fee"><strong>5%</strong><span>Goods and operating costs</span></div>
+          <div class="evidence"><p class="date">May 2024</p><p>Owner Jen Doak described adding the charge a few months earlier. The restaurant says it keeps the 5% for expenses such as goods. It lists a separate pool for gratuities.</p>
+            <ul class="sources" aria-label="Sources for Brimmer &amp; Heeltap"><li><a href="https://www.brimmerandheeltap.com/blog/surcharge">Owner’s blog</a></li><li><a href="https://www.brimmerandheeltap.com/about">Surcharge policy</a></li></ul>
+          </div>
+        </li>
+        <li class="entry">
+          <div class="place"><h3>JaK’s Grill</h3><p>West Seattle Junction</p></div>
+          <div class="fee"><strong>5%</strong><span>House service charge</span></div>
+          <div class="evidence"><p class="date">June 2026</p><p>JaK’s announced the charge on every check starting June 15. The restaurant keeps it for operating costs. A gratuity is separate.</p>
+            <ul class="sources" aria-label="Sources for JaK’s Grill"><li><a href="https://www.jaksgrill.com/service-charge/">JaK’s explanation</a></li><li><a href="https://www.reddit.com/r/WestSeattleWA/comments/1u44gxe/jaks_west_seattle_adding_5_service_charge/">West Seattle discussion</a></li></ul>
+          </div>
+        </li>
+        <li class="entry">
+          <div class="place"><h3>Maximilien</h3><p>Pike Place Market</p></div>
+          <div class="fee"><strong>5%</strong><span>House surcharge</span></div>
+          <div class="evidence"><p class="date">December 2021 event · menu checked December 2026</p><p>The regular menu says the restaurant retains 5% of the check. Its prepaid Christmas Eve 2021 dinner separately listed a 5% service charge, 20% gratuity and a 2% Resy fee.</p>
+            <ul class="sources" aria-label="Sources for Maximilien"><li><a href="https://www.maximilienrestaurant.com/menu">Regular menu</a></li><li><a href="https://www.maximilienrestaurant.com/events-list/christmas-eve-dinner">Christmas Eve booking terms</a></li></ul>
+          </div>
+        </li>
+        <li class="entry">
+          <div class="place"><h3>Purple Café &amp; Wine Bar</h3><p>Downtown</p></div>
+          <div class="fee"><strong>5%</strong><span>Benefits and operating costs</span></div>
+          <div class="evidence"><p class="date">May 2025 menu</p><p>The Seattle lunch menu added 5% to each check. Purple said it kept the money to fund employee benefits and cover higher operating costs in Seattle.</p>
+            <ul class="sources" aria-label="Sources for Purple Café &amp; Wine Bar"><li><a href="https://static1.squarespace.com/static/66cf2b99911f183aad4dd0c0/t/681fd16d4d49b4390c0fe989/1746915693394/Purple_SEA-LUN-0510.pdf">Downtown lunch menu (PDF)</a></li></ul>
+          </div>
+        </li>
+        <li class="entry">
+          <div class="place"><h3>Salty’s on Alki Beach</h3><p>West Seattle</p></div>
+          <div class="fee"><strong>4%</strong><span>Restaurant surcharge</span></div>
+          <div class="evidence"><p class="date">June 2026</p><p>A diner reported that the receipt for a meal for three specified the restaurant retained the entire 4% surcharge.</p>
+            <ul class="sources" aria-label="Sources for Salty’s on Alki Beach"><li><a href="https://www.reddit.com/r/Seattle/comments/1udp2gn/4_saltys_restaurant_surcharge/">Diner’s account</a></li></ul>
+          </div>
+        </li>
+        <li class="entry">
+          <div class="place"><h3>Shaker + Spear</h3><p>Belltown</p></div>
+          <div class="fee"><strong>5%</strong><span>Minimum-wage surcharge</span></div>
+          <div class="evidence"><p class="date">July 2023</p><p>A dining blogger itemized $10.30 on $206 of food, with tax and gratuity listed separately. The menu explained that the restaurant kept the surcharge to support wages.</p>
+            <ul class="sources" aria-label="Sources for Shaker + Spear"><li><a href="https://parkzer.com/2023/07/28/shaker-spear-kimpton-palladian-hotel-belltown-seattle-washington/">Itemized dining review</a></li></ul>
+          </div>
+        </li>
+        <li class="entry">
+          <div class="place"><h3>Tom’s Watch Bar</h3><p>Seattle Center area</p></div>
+          <div class="fee"><strong>4%</strong><span>Operating-cost fee</span></div>
+          <div class="evidence"><p class="date">February 2026</p><p>A customer who ordered a $10 beer before a show reported a 4% fee. The post identifies rising operating costs as the reason given.</p>
+            <ul class="sources" aria-label="Sources for Tom’s Watch Bar"><li><a href="https://www.reddit.com/r/Seattle/comments/1rbt35i/">Diner’s report</a></li></ul>
+          </div>
+        </li>
+        <li class="entry">
+          <div class="place"><h3>West Wings</h3><p>Admiral, West Seattle</p></div>
+          <div class="fee"><strong>3%</strong><span>Wages and operating costs</span></div>
+          <div class="evidence"><p class="date">2026 menu</p><p>The menu adds 3% to all orders. West Wings says the restaurant retains it to cover rising costs and wages.</p>
+            <ul class="sources" aria-label="Sources for West Wings"><li><a href="https://westwingsseattle.com/wp-content/uploads/2026/01/FinalMenuPanels.pdf">Restaurant menu (PDF)</a></li></ul>
+          </div>
+        </li>
+        <li class="entry">
+          <div class="place"><h3>Wing Dome</h3><p>Greenwood</p></div>
+          <div class="fee"><strong>3%</strong><span>Cost of goods</span></div>
+          <div class="evidence"><p class="date">January 2025</p><p>A customer posted the Greenwood receipt. The restaurant’s menu says it adds 3% to each check to cover the cost of goods and keeps the proceeds.</p>
+            <ul class="sources" aria-label="Sources for Wing Dome"><li><a href="https://www.reddit.com/r/SeattleWA/comments/1i67uqd/3_surcharge_to_pay_for_the_thing_youre_paying_for/">Diner’s receipt</a></li><li><a href="https://thewingdome.com/wp-content/uploads/Wing-Dome-Greenwood-Kirkland-Menu-9.13.24.pdf">Greenwood menu (PDF)</a></li></ul>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section class="group" id="card-takeout" aria-labelledby="card-takeout-title">
+      <h2 id="card-takeout-title">Card and takeout fees</h2>
+      <ul class="entries">
+        <li class="entry">
+          <div class="place"><h3>Cortina</h3><p>Downtown</p></div>
+          <div class="fee"><strong>8%</strong><span>Takeout or delivery</span></div>
+          <div class="evidence"><p class="date">February 2024</p><p>A lunch customer reported that Cortina added 8% for takeout or delivery and 22% for dine-in service. Ethan Stowell Restaurants says it retains its service charges and guests may leave an additional tip.</p>
+            <ul class="sources" aria-label="Sources for Cortina"><li><a href="https://www.reddit.com/r/Seattle/comments/1albwnh/automatic_22_tip_and_8_for_takeout/">Diner’s post</a></li><li><a href="https://ethanstowellrestaurants.com/service-charge">Restaurant group’s policy</a></li></ul>
+          </div>
+        </li>
+        <li class="entry">
+          <div class="place"><h3>Delancey</h3><p>Ballard</p></div>
+          <div class="fee"><strong>20%</strong><span>All checks, including pickup</span></div>
+          <div class="evidence"><p class="date">December 2025</p><p>A customer picking up a pizza reported the same 20% charge as a seated diner. Delancey says it divides the entire charge evenly among the staff working that day.</p>
+            <ul class="sources" aria-label="Sources for Delancey"><li><a href="https://www.reddit.com/r/Seattle/comments/1ps1x1d/service_charge_on_togopickup_order/">Diner’s pickup order</a></li><li><a href="https://www.delanceyseattle.com/">Delancey’s menu</a></li><li><a href="https://seattle.eater.com/2024/8/16/24222066/seattle-restaurant-minimum-wage-increase-2025-service-charges-rising-costs">Eater Seattle</a></li></ul>
+          </div>
+        </li>
+        <li class="entry">
+          <div class="place"><h3>Off Alley</h3><p>Columbia City</p></div>
+          <div class="fee"><strong>3%</strong><span>Credit card processing</span></div>
+          <div class="evidence"><p class="date">FAQ checked December 2026</p><p>Off Alley lists a 3% processing fee when a guest pays by credit card. Guests paying with cash or debit avoid it.</p>
+            <ul class="sources" aria-label="Sources for Off Alley"><li><a href="https://www.offalleyseattle.com/faqs">Payment FAQ</a></li></ul>
+          </div>
+        </li>
+        <li class="entry">
+          <div class="place"><h3>Reckless Noodle House</h3><p>Central District</p></div>
+          <div class="fee"><strong>$3</strong><span>To-go fee</span></div>
+          <div class="evidence"><p class="date">September 2025</p><p>A customer identified Reckless and posted a pickup checkout with a $3 to-go charge. A second line added $1.73 for “Support Local,” a fee the ordering platform ChowNow describes as its own.</p>
+            <ul class="sources" aria-label="Sources for Reckless Noodle House"><li><a href="https://www.reddit.com/r/SeattleWA/comments/1np51xz/another_day_another_restaurant_adding_3_surcharge/">Pickup order and identification</a></li><li><a href="https://get.chownow.com/diner-support/does-chownow-charge-a-fee-for-diners/">ChowNow fee explanation</a></li></ul>
+          </div>
+        </li>
+        <li class="entry">
+          <div class="place"><h3>Skål Beer Hall</h3><p>Ballard</p></div>
+          <div class="fee"><strong>3%</strong><span>Credit card processing</span></div>
+          <div class="evidence"><p class="date">August 2026</p><p>After a customer asked about the charge, Skål explained that it applied to credit cards and diners could pay with debit or cash to avoid it. The food menu lists the fee.</p>
+            <ul class="sources" aria-label="Sources for Skål Beer Hall"><li><a href="https://www.reddit.com/r/BallardSeattle/comments/1vfbslm/psa_skal_beer_hall_charges_3_credit_card_fee/">Ballard discussion and Skål’s reply</a></li><li><a href="https://www.skalballard.com/food-menu">Skål food menu</a></li></ul>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section class="group" id="service" aria-labelledby="service-title">
+      <h2 id="service-title">Service charges and tipping</h2>
+      <ul class="entries">
+        <li class="entry">
+          <div class="place"><h3>El Gaucho</h3><p>Belltown</p></div>
+          <div class="fee"><strong>20%</strong><span>Service charge</span></div>
+          <div class="evidence"><p class="date">October 2021</p><p>The owner told Seattle magazine that El Gaucho kept the 20% charge and made additional tipping optional. Its Seattle policy explains that servers earn commissions on their sales.</p>
+            <ul class="sources" aria-label="Sources for El Gaucho"><li><a href="https://seattlemag.com/food-and-culture/restaurant-tipping-point/">Seattle magazine interview</a></li><li><a href="https://elgaucho.com/seattle/">Seattle restaurant policy</a></li></ul>
+          </div>
+        </li>
+        <li class="entry">
+          <div class="place"><h3>Elliott’s Oyster House</h3><p>Pier 56</p></div>
+          <div class="fee"><strong>20%</strong><span>Service charge</span></div>
+          <div class="evidence"><p class="date">June 2021</p><p>A guest photographed the 20% disclosure. Elliott’s says it keeps the charge, pays servers and bartenders commissions on sales, and leaves any extra gratuity to the guest.</p>
+            <ul class="sources" aria-label="Sources for Elliott’s Oyster House"><li><a href="https://i.redd.it/86jvoup6vd371.jpg">Guest’s photo</a></li><li><a href="https://www.reddit.com/r/Seattle/comments/nsoknr/">r/Seattle post</a></li><li><a href="https://elliottsoysterhouse.com/service-charge/">Elliott’s FAQ</a></li></ul>
+          </div>
+        </li>
+        <li class="entry">
+          <div class="place"><h3>Musang</h3><p>Beacon Hill</p></div>
+          <div class="fee"><strong>22%</strong><span>Service charge</span></div>
+          <div class="evidence"><p class="date">January 2023</p><p>Musang dates the change to January 2023. It retains the 22% on all checks and pays employees an hourly wage. Additional tips are optional and go to hourly employees.</p>
+            <ul class="sources" aria-label="Sources for Musang"><li><a href="https://www.musangseattle.com/service-charge-1">Musang’s explanation</a></li><li><a href="https://www.seattlemet.com/eat-and-drink/2025/03/class-of-2020-off-alley-musang-local-tide">Seattle Met profile</a></li></ul>
+          </div>
+        </li>
+        <li class="entry">
+          <div class="place"><h3>San Fermo</h3><p>Ballard</p></div>
+          <div class="fee"><strong>23%</strong><span>Dine-in service</span></div>
+          <div class="evidence"><p class="date">October 2026</p><p>A diner reported a 23% charge on a table for two. San Fermo’s menu gives both rates, 23% for dine-in and 10% for takeout. The restaurant keeps the service charge and says it replaces traditional tipping.</p>
+            <ul class="sources" aria-label="Sources for San Fermo"><li><a href="https://www.reddit.com/r/Seattle/comments/1xe2eze/san_fermo_restaurant_autoadds_a_23_tip/">Diner’s report</a></li><li><a href="https://www.sanfermoseattle.com/">San Fermo’s menu and FAQ</a></li></ul>
+          </div>
+        </li>
+        <li class="entry">
+          <div class="place"><h3>Von’s 1000Spirits</h3><p>Downtown</p></div>
+          <div class="fee"><strong>5%</strong><span>Discretionary cooks commission</span></div>
+          <div class="evidence"><p class="date">June 2025</p><p>A local discussion identified the commission at Von’s. The Seattle menu labels it discretionary and says the entire amount goes to the kitchen team, including the dishwasher.</p>
+            <ul class="sources" aria-label="Sources for Von’s 1000Spirits"><li><a href="https://vons1000spirits.com/category/seattle/food/">Seattle menu disclosure</a></li><li><a href="https://www.reddit.com/r/Seattle/comments/1lm06uc/">r/Seattle discussion</a></li></ul>
+          </div>
+        </li>
+        <li class="entry">
+          <div class="place"><h3>Zig Zag Café</h3><p>Pike Place Market steps</p></div>
+          <div class="fee"><strong>21%</strong><span>Service charge</span></div>
+          <div class="evidence"><p class="date">March 2025</p><p>The menu lists a 21% house-retained charge. After speaking with the owner, a diner corrected their initial calculation and said the 21% had been applied to their total after sales tax.</p>
+            <ul class="sources" aria-label="Sources for Zig Zag Café"><li><a href="https://zigzagseattle.com/menu/happy-hour/">Menu disclosure</a></li><li><a href="https://www.reddit.com/r/Seattle/comments/1jg81fy/">Diner’s correction</a></li><li><a href="https://arctic-shift.photon-reddit.com/api/posts/ids?ids=1jg81fy">Archived correction</a></li></ul>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section class="group" id="changed" aria-labelledby="changed-title">
+      <h2 id="changed-title">Fees that changed or ended</h2>
+      <ul class="entries">
+        <li class="entry">
+          <div class="place"><h3>FlintCreek Cattle Co.</h3><p>Greenwood</p></div>
+          <div class="fee"><strong>23% → 4%</strong><span>Ordinary guest checks</span></div>
+          <div class="evidence"><p class="date">June 2025 receipt · policy checked December 2026</p><p>A receipt showed a $56.12 charge on $244. Of that 23%, 19 percentage points went to hourly staff and four to the house. The published policy now lists a 4% operating fee on every check, with a further 21% service charge for large events booked in advance.</p>
+            <ul class="sources" aria-label="Sources for FlintCreek Cattle Co."><li><a href="https://www.reddit.com/r/Seattle/comments/1lnmuq0/">2025 receipt</a></li><li><a href="https://flintcreekcattleco.com/service-charge/">FlintCreek’s policy</a></li></ul>
+          </div>
+        </li>
+        <li class="entry">
+          <div class="place"><h3>Geraldine’s Counter</h3><p>Columbia City</p></div>
+          <div class="fee"><strong>12%</strong><span>Online pickup gratuity · withdrawal reported</span></div>
+          <div class="evidence"><p class="date">July 2026</p><p>An online-order notice said a 12% gratuity would go to staff. The original poster later reported that Geraldine’s had responded to reviews saying it was dropping the charge.</p>
+            <ul class="sources" aria-label="Sources for Geraldine’s Counter"><li><a href="https://i.redd.it/isgq562f7nch1.jpeg">Order notice</a></li><li><a href="https://www.reddit.com/r/Seattle/comments/1utrj4o/geraldines_adding_auto_grat_to_takeout/">Diner’s post and update</a></li></ul>
+          </div>
+        </li>
+        <li class="entry">
+          <div class="place"><h3>Grillbird</h3><p>West Seattle</p></div>
+          <div class="fee"><strong>10%</strong><span>Online order fee · trial ended</span></div>
+          <div class="evidence"><p class="date">March 2026 correction</p><p>A diner followed up after hearing from the owner. Grillbird had tested the online fee for 24 hours. The wording stayed on receipts after the charge ended.</p>
+            <ul class="sources" aria-label="Sources for Grillbird"><li><a href="https://www.reddit.com/r/Seattle/comments/1s5bj3r/">Diner’s correction</a></li></ul>
+          </div>
+        </li>
+        <li class="entry">
+          <div class="place"><h3>Mashiko</h3><p>West Seattle Junction location</p></div>
+          <div class="fee"><strong>18%</strong><span>Takeout “staff love” fee · former location</span></div>
+          <div class="evidence"><p class="date">March 2022</p><p>A customer documented the 18% takeout fee at the West Seattle restaurant. On rechecking, they found that the separate online tip default had changed to zero. Mashiko has since announced a move to White Center.</p>
+            <ul class="sources" aria-label="Sources for Mashiko"><li><a href="https://www.reddit.com/r/Seattle/comments/tdhr7k/">Diner’s report and update</a></li><li><a href="https://www.mashikorestaurant.com/">Mashiko’s relocation notice</a></li></ul>
+          </div>
+        </li>
+        <li class="entry">
+          <div class="place"><h3>Taqueria Cantina</h3><p>Belltown location</p></div>
+          <div class="fee"><strong>$1.76</strong><span>Kitchen surcharge · location closed</span></div>
+          <div class="evidence"><p class="date">May 2023</p><p>The receipt itemized $1.76 on a $44 subtotal, exactly 4% on this check. The Belltown location has since closed.</p>
+            <ul class="sources" aria-label="Sources for Taqueria Cantina"><li><a href="https://i.redd.it/nd6xlx8tpnza1.jpg">Receipt photo</a></li><li><a href="https://www.reddit.com/r/Seattle/comments/13gk68l/">r/Seattle post</a></li><li><a href="https://www.theinfatuation.com/seattle/reviews/taqueria-cantina-belltown">The Infatuation location listing</a></li></ul>
+          </div>
+        </li>
+        <li class="entry">
+          <div class="place"><h3>The Walrus and the Carpenter</h3><p>Ballard</p></div>
+          <div class="fee"><strong>22% → 6%</strong><span>Dine-in service charge</span></div>
+          <div class="evidence"><p class="date">April–December 2026</p><p>The April menu listed 22%. In June, My Ballard reported a labor agreement capping the charge at 6% and letting workers keep additional tips. The December 11 menu lists 6% on every check.</p>
+            <ul class="sources" aria-label="Sources for The Walrus and the Carpenter"><li><a href="https://sea-creatures-satellites.sfo3.digitaloceanspaces.com/walrus-carpenter/uploads/Walrus-Food-Menu-04.20.26.pdf">April menu (PDF)</a></li><li><a href="https://www.myballard.com/2026/06/29/walrus-and-the-carpenter-reopens-after-labor-agreement-ends-strike/">My Ballard reporting</a></li><li><a href="https://sea-creatures-satellites.sfo3.digitaloceanspaces.com/walrus-carpenter/uploads/food-menu-walrus-2026-12-11.pdf">December menu (PDF)</a></li></ul>
+          </div>
+        </li>
+        <li class="entry">
+          <div class="place"><h3>Westward</h3><p>North Lake Union</p></div>
+          <div class="fee"><strong>22% → 6%</strong><span>Service charge</span></div>
+          <div class="evidence"><p class="date">May 2026 menu · policy checked December 2026</p><p>Westward’s May 25 menu specified 22% on dine-in checks and said an extra tip was optional. The newer Sea Creatures policy names Westward among the restaurants charging 6% on all orders for wages and benefits. The restaurant retains the fee.</p>
+            <ul class="sources" aria-label="Sources for Westward"><li><a href="https://sea-creatures-satellites.sfo3.digitaloceanspaces.com/westward/uploads/5.25.26-Dinner-Food.pdf">May menu (PDF)</a></li><li><a href="https://www.eatseacreatures.com/page/6-percent-service-charge">Sea Creatures’ 6% policy</a></li></ul>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p><strong>About the sources.</strong> This list covers restaurants inside Seattle city limits. Dates refer to a diner’s report, an event, a dated menu, or a policy check as labeled. A receipt documents that order. Restaurant menus and policies give the broader terms where available. Local news, dining blogs and Seattle-area Reddit posts provided the leads. Reddit research included keyword searches and individual post lookups in Arctic Shift. <a href="https://arctic-shift.photon-reddit.com/search">Search the archive</a> · <a href="https://arctic-shift.photon-reddit.com/api/posts/ids?ids=1ygfj1k,nsoknr,ulykp3">Three archived source posts</a></p>
+    </div>
+  </footer>
+  <script>
+    const field = document.querySelector('#filter');
+    const status = document.querySelector('#matches');
+    const groups = Array.from(document.querySelectorAll('.group'));
+    const normalize = value => value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘']/g, '').toLowerCase();
+    const rows = new Map(groups.map(group => [group, Array.from(group.querySelectorAll('.entry'), element => ({
+      element, terms: normalize(element.textContent + ' ' + group.querySelector('h2').textContent)
+    }))]));
+    function filterList() {
+      const terms = normalize(field.value.trim()).split(/\s+/).filter(Boolean);
+      let total = 0;
+      for (const group of groups) {
+        let shown = 0;
+        for (const row of rows.get(group)) {
+          const matches = terms.every(term => row.terms.includes(term));
+          row.element.hidden = !matches;
+          if (matches) shown++;
+        }
+        group.hidden = shown === 0;
+        total += shown;
+      }
+      status.textContent = terms.length ? (total ? total + (total === 1 ? ' restaurant matches.' : ' restaurants match.') : 'No matches. Try a restaurant name, neighborhood or fee.') : '';
+    }
+    document.querySelector('.find').hidden = false;
+    field.addEventListener('input', filterList);
+    document.querySelector('nav').addEventListener('click', () => {
+      field.value = '';
+      filterList();
+    });
+  </script>
+</body>
+</html>
