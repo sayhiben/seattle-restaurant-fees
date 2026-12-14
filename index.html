@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>What Seattle restaurants add to the bill</title>
-  <meta name="description" content="Fees reported at Seattle restaurants from December 2020 to December 2026.">
+  <title>Who gets the service charge? A guide to Seattle restaurant fees</title>
+  <meta name="description" content="Where a 20% service charge goes at two Seattle restaurants, plus menus, receipts and reports of fees at 71 restaurants.">
   <style>
     /*! Layout adapted from concrete.css 3.1.0, https://github.com/louismerlin/concrete.css
      * MIT License
@@ -91,7 +91,6 @@ THIS SOFTWARE.
       --line: #d5c9b9;
       --axis: #ad9e8c;
       --accent: #91431c;
-      --bar: #ad521f;
       --wash: #f3ece2;
       --serif: "ET Book", "Palatino Linotype", Palatino, Georgia, serif;
       --sans: "Segoe UI", system-ui, sans-serif;
@@ -100,7 +99,7 @@ THIS SOFTWARE.
       :root {
         --paper: #211e1b; --ink: #f7eee2; --soft: #c6bbae;
         --line: #4a433b; --axis: #7f7367;
-        --accent: #f4aa78; --bar: #e3925e; --wash: #2c2824;
+        --accent: #f4aa78; --wash: #2c2824;
       }
     }
     * { box-sizing: border-box; }
@@ -124,32 +123,34 @@ THIS SOFTWARE.
     }
     .dateline a { font-weight: 600; }
     .lede { margin-top: 1rem; max-width: 57ch; font: clamp(1.25rem, 2vw, 1.55rem)/1.35 var(--serif); }
-    .comparison {
-      display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.6fr);
-      column-gap: clamp(1.8rem, 5vw, 4.8rem); align-items: start;
-      padding: clamp(1.4rem, 3vw, 2rem) 0; border-block: 1px solid var(--line);
+    .comparison { padding: clamp(1.25rem, 3vw, 2rem) 0 0; border-top: 1px solid var(--ink); }
+    .comparison h2, .tipline h2 { font-size: clamp(1.95rem, 3.6vw, 2.75rem); }
+    .comparison figcaption p { margin: .45rem 0 1.2rem; color: var(--soft); }
+    .routes { border-block: 1px solid var(--line); }
+    .route {
+      display: grid; grid-template-columns: minmax(8rem, .95fr) minmax(6rem, .72fr) minmax(0, 2.4fr);
+      gap: clamp(1rem, 3vw, 2.7rem); align-items: baseline; padding: 1.25rem 0;
     }
-    .comparison h2 { font-size: clamp(1.85rem, 3vw, 2.45rem); }
-    .comparison figcaption p { margin-top: .7rem; font-size: .94rem; line-height: 1.5; }
-    .comparison .chart-note { color: var(--soft); font-size: .82rem; }
-    .chart { --category: 11.1rem; --value: 3.4rem; --gap: .8rem; min-width: 0; }
-    .chart ol, .entries, .sources { padding: 0; list-style: none; margin: 0; }
-    .chart-axis, .chart-row { display: grid; grid-template-columns: var(--category) minmax(0, 1fr) var(--value); column-gap: var(--gap); }
-    .chart-axis { align-items: end; color: var(--soft); font-size: .73rem; font-variant-numeric: tabular-nums; }
-    .axis-ticks { position: relative; grid-column: 2; height: 1.35rem; }
-    .axis-ticks span { position: absolute; left: var(--position); transform: translateX(-50%); }
-    .chart-row { align-items: center; min-height: 3.05rem; color: var(--ink); text-decoration: none; }
-    .chart-label { padding: .22rem 0; line-height: 1.26; }
-    .chart-label strong { display: block; color: var(--accent); font-size: .98rem; text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
-    .chart-label small { color: var(--soft); font-size: .82rem; }
-    .track {
-      display: flex; align-items: center; align-self: stretch; border-inline: 1px solid var(--axis);
-      background: linear-gradient(to right, transparent calc(33.333% - .5px), var(--line) calc(33.333% - .5px), var(--line) calc(33.333% + .5px), transparent calc(33.333% + .5px), transparent calc(66.667% - .5px), var(--line) calc(66.667% - .5px), var(--line) calc(66.667% + .5px), transparent calc(66.667% + .5px));
+    .route + .route { border-top: 1px solid var(--line); }
+    .route h3, .route h4 { margin: 0; font-weight: 400; }
+    .route h3 { font: 400 clamp(1.45rem, 2.8vw, 2rem)/1.15 var(--serif); }
+    .route-place p, .citations, .reading-note { font-size: .875rem; color: var(--soft); }
+    .route-place p { margin-top: .25rem; }
+    .transfer { display: flex; align-items: center; gap: .65rem; color: var(--accent); }
+    .transfer strong { font: 400 clamp(1.8rem, 3vw, 2.4rem)/1 var(--serif); }
+    .arrow { position: relative; flex: 1; height: 0; border-top: 2px solid; }
+    .arrow::after { content: ""; position: absolute; right: 0; top: -4.5px; width: 7px; height: 7px; border: solid; border-width: 2px 2px 0 0; transform: rotate(45deg); }
+    .route h4 { font: 400 clamp(1.5rem, 2.75vw, 2rem)/1.15 var(--serif); }
+    .destination p { margin-top: .4rem; max-width: 57ch; }
+    .citations { display: flex; flex-wrap: wrap; gap: .15rem 1.1rem; margin-top: .35rem; }
+    .citations a { padding-block: .2rem; }
+    .tipline {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: clamp(1rem, 4vw, 3.8rem); padding-block: clamp(1.5rem, 3vw, 2.25rem);
+      border-bottom: 1px solid var(--ink);
     }
-    .bar { width: var(--length); height: .82rem; background: var(--bar); }
-    .chart-value { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
-    .chart-row:hover .chart-label strong { text-decoration-thickness: 2px; }
-    .chart-row:hover .bar { background: var(--accent); }
+    .tipline p + p { margin-top: .8rem; }
+    .entries, .sources { padding: 0; list-style: none; margin: 0; }
     .directory { padding-top: clamp(1.8rem, 3.5vw, 2.6rem); }
     .directory h2, details { scroll-margin-top: 1rem; }
     .directory-intro { margin-top: .5rem; max-width: 72ch; color: var(--soft); }
@@ -188,14 +189,14 @@ THIS SOFTWARE.
     .entry-nav { margin-top: .35rem; }
     .entry-nav a { color: var(--soft); }
     footer { padding: 1.2rem 0 2rem; }
-    @media (max-width: 51rem) {
-      .comparison { grid-template-columns: 1fr; row-gap: .95rem; }
-      .comparison figcaption { max-width: 63ch; }
-      .chart { --category: min(36%, 12rem); }
+    @media (max-width: 42rem) {
+      .route { grid-template-columns: 4rem minmax(0, 1fr); gap: .6rem 1rem; padding-block: 1.1rem; }
+      .route-place { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .6rem; }
+      .route-place p { margin: 0; }
+      .transfer { gap: .35rem; }
+      .tipline { grid-template-columns: 1fr; gap: .7rem; }
     }
     @media (max-width: 40rem) {
-      .chart { --category: 40%; --value: 3.1rem; --gap: .55rem; }
-      .chart-label strong { font-size: .92rem; }
       form { grid-template-columns: 1fr; gap: .7rem; }
       .columns { display: none; }
       .entries { border-top: 1px solid var(--ink); }
@@ -208,7 +209,6 @@ THIS SOFTWARE.
       .mast { padding: 0 0 1rem; }
       h1 { font-size: 3rem; }
       .comparison { break-inside: avoid; }
-      .bar { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
       form, .results, .entry-nav, footer, .dateline a, summary::before { display: none; }
       .entry { break-inside: avoid; }
       .columns, summary, .evidence { padding-left: 0; }
@@ -219,58 +219,56 @@ THIS SOFTWARE.
 <body>
   <header class="mast" id="top">
     <div class="dateline">
-      <time datetime="2026-12-13">December 13, 2026</time>
+      <span>Seattle · <time datetime="2026-12-13">December 13, 2026</time></span>
       <a href="#restaurants">Find a restaurant <span aria-hidden="true">↓</span></a>
     </div>
-    <h1>What Seattle restaurants add to the bill</h1>
-    <p class="lede">Two beers and two cocktails came to $48 at <a href="#the-rabbit-box">The Rabbit Box</a> in October 2026. The bar added a $2.40 operating fee, then calculated a $1.51 card fee on the new subtotal. The tab came to $51.91 before tax or tip.</p>
+    <h1>Who gets the service charge?</h1>
+    <p class="lede">A customer picking up a pizza at <a href="#delancey">Delancey</a> paid a 20% service charge. Across town, <a href="#aerlume">Aerlume</a> lists the same 20% on its dinner menu and tells diners they can leave the tip line blank.</p>
   </header>
   <main>
     <figure class="comparison" aria-labelledby="chart-title">
       <figcaption>
-        <h2 id="chart-title">What a fee adds to a $50 order</h2>
-        <p>At Brimmer &amp; Heeltap, the house keeps the surcharge and staff share tips separately. Kedai Makan asks pickup customers to skip the tip.</p>
-        <p class="chart-note">Each example applies one restaurant’s published rate to $50 before tax. Select a name for the policy and date.</p>
+        <h2 id="chart-title">Where the $10 goes</h2>
+        <p>On a $50 dinner, a 20% service charge adds $10 before tax or tip.</p>
       </figcaption>
-      <div class="chart">
-        <div class="chart-axis" aria-hidden="true">
-          <div class="axis-ticks"><span style="--position: 0%">$0</span><span style="--position: 33.333%">$4</span><span style="--position: 66.667%">$8</span><span style="--position: 100%">$12</span></div>
-        </div>
-        <ol aria-label="Selected fee amounts on a $50 order">
-            <li>
-              <a class="chart-row" href="#skal-beer-hall">
-                <span class="chart-label"><strong>Skål Beer Hall</strong><small>Credit card · 3%</small></span>
-                <span class="track" aria-hidden="true"><span class="bar" style="--length: 12.5000%"></span></span>
-                <span class="chart-value">$1.50</span>
-              </a>
-            </li>
-            <li>
-              <a class="chart-row" href="#brimmer-and-heeltap">
-                <span class="chart-label"><strong>Brimmer &amp; Heeltap</strong><small>Operating costs · 5%</small></span>
-                <span class="track" aria-hidden="true"><span class="bar" style="--length: 20.8333%"></span></span>
-                <span class="chart-value">$2.50</span>
-              </a>
-            </li>
-            <li>
-              <a class="chart-row" href="#kedai-makan">
-                <span class="chart-label"><strong>Kedai Makan</strong><small>Takeout service · 10%</small></span>
-                <span class="track" aria-hidden="true"><span class="bar" style="--length: 41.6667%"></span></span>
-                <span class="chart-value">$5.00</span>
-              </a>
-            </li>
-            <li>
-              <a class="chart-row" href="#musang">
-                <span class="chart-label"><strong>Musang</strong><small>Service charge · 22%</small></span>
-                <span class="track" aria-hidden="true"><span class="bar" style="--length: 91.6667%"></span></span>
-                <span class="chart-value">$11.00</span>
-              </a>
-            </li>
-        </ol>
+      <div class="routes">
+        <section class="route" aria-labelledby="route-delancey">
+          <div class="route-place">
+            <h3 id="route-delancey"><a href="#delancey">Delancey</a></h3>
+            <p>Ballard</p>
+          </div>
+          <div class="transfer"><strong>$10</strong><span class="arrow" aria-hidden="true"></span></div>
+          <div class="destination">
+            <h4>To the staff on shift</h4>
+            <p>Everyone working that day gets an equal share. Delancey replaced tipping with this charge. In 2024, owner Brandon Pettit told Eater Seattle it gave him room to absorb a coming minimum-wage increase.</p>
+            <div class="citations"><a href="https://www.delanceyseattle.com/">Delancey’s menu</a><a href="https://seattle.eater.com/2024/8/16/24222066/seattle-restaurant-minimum-wage-increase-2025-service-charges-rising-costs">Eater Seattle, Aug. 2024</a></div>
+          </div>
+        </section>
+        <section class="route" aria-labelledby="route-aerlume">
+          <div class="route-place">
+            <h3 id="route-aerlume"><a href="#aerlume">Aerlume</a></h3>
+            <p>Pike Place Market waterfront</p>
+          </div>
+          <div class="transfer"><strong>$10</strong><span class="arrow" aria-hidden="true"></span></div>
+          <div class="destination">
+            <h4>To the restaurant</h4>
+            <p>Aerlume keeps the full fee. It pays servers a separate commission of 15% of their sales, or <strong>$7.50</strong> on this dinner. An extra tip is optional and goes entirely to the server.</p>
+            <div class="citations"><a href="https://aerlumeseattle.com/dinner-menu/">Aerlume’s dinner menu</a><a href="https://firevine.com/our-service-charge-model-explained/">Commission policy</a></div>
+          </div>
+        </section>
       </div>
     </figure>
+    <section class="tipline" aria-labelledby="tip-title">
+      <h2 id="tip-title">When the screen still asks for a tip</h2>
+      <div>
+        <p>Order pickup from <a href="#kedai-makan">Kedai Makan in Belltown</a> and the tip field still appears. The restaurant asks you to leave it blank. It already charges 10% for takeout, and the same field handles tips for delivery drivers.</p>
+        <p>At <a href="#brimmer-and-heeltap">Brimmer &amp; Heeltap</a>, the house keeps its 5% surcharge for goods and other operating costs. Tips go into a separate pool. The service team gets 55% and the kitchen gets 45%.</p>
+        <p class="reading-note">For a service charge, look for the employee’s share on both the menu and the receipt. Washington requires restaurants to disclose it in both places. <a href="https://www.lni.wa.gov/workers-rights/wages/tips-and-service-charges">State guidance</a></p>
+      </div>
+    </section>
     <section class="directory" aria-labelledby="restaurants">
       <h2 id="restaurants" tabindex="-1">Restaurant index</h2>
-      <p class="directory-intro">Fees reported from December 2020 through December 2026. Open a restaurant for the dated menu, receipt or account behind each amount.</p>
+      <p class="directory-intro">Seattle menus, receipts and diner reports from December 2020 through December 2026. Open a name to see who reported the fee, when it applied and what the source says.</p>
       <form role="search" id="filters" hidden>
         <label>Restaurant, neighborhood or fee<input id="q" type="search" autocomplete="off" spellcheck="false"></label>
         <label>Filter by<select id="show">
@@ -297,8 +295,8 @@ THIS SOFTWARE.
               <span class="when"><span>Menu checked · Dec 2026</span><span>Event terms · Feb 2026</span></span>
             </summary>
             <div class="evidence">
-              <p>The dinner menu says the house keeps the charge and pays servers a sales commission. Private events carry a different rate of 22% on food and drinks.</p>
-              <ul class="sources" aria-label="Sources for Aerlume"><li><a href="https://aerlumeseattle.com/dinner-menu/">Dinner menu</a></li><li><a href="https://aerlumeseattle.com/wp-content/uploads/Aerlume-Event-Portfolio_2.10.26.pdf">Private event terms (PDF)</a></li></ul>
+              <p>Aerlume keeps the dinner service charge. Its operator, Fire &amp; Vine, says servers and bartenders earn a separate commission of 15% of their sales. The menu says an extra tip is optional and goes to the server. Aerlume’s private event terms list a 22% charge on food and drinks.</p>
+              <ul class="sources" aria-label="Sources for Aerlume"><li><a href="https://aerlumeseattle.com/dinner-menu/">Dinner menu</a></li><li><a href="https://firevine.com/our-service-charge-model-explained/">Commission policy</a></li><li><a href="https://aerlumeseattle.com/wp-content/uploads/Aerlume-Event-Portfolio_2.10.26.pdf">Private event terms (PDF)</a></li></ul>
               <div class="entry-nav"><a class="permalink" href="#aerlume" aria-label="Link to the entry for Aerlume">Link to this entry</a><a href="#restaurants">Back to index</a></div>
             </div>
           </details>
@@ -409,7 +407,7 @@ THIS SOFTWARE.
               <span class="when"><span>Owner’s post · May 2024</span></span>
             </summary>
             <div class="evidence">
-              <p>Owner Jen Doak wrote in May that she had added the surcharge a few months earlier. The restaurant keeps the money for goods and other expenses. Staff share tips separately.</p>
+              <p>Owner Jen Doak wrote in May 2024 that she had added the surcharge a few months earlier. The restaurant keeps it for goods and nonlabor expenses. Its separate tip pool pays 55% to service staff and 45% to the kitchen.</p>
               <ul class="sources" aria-label="Sources for Brimmer &amp; Heeltap"><li><a href="https://www.brimmerandheeltap.com/blog/surcharge">Owner’s blog</a></li><li><a href="https://www.brimmerandheeltap.com/about">Surcharge policy</a></li></ul>
               <div class="entry-nav"><a class="permalink" href="#brimmer-and-heeltap" aria-label="Link to the entry for Brimmer &amp; Heeltap">Link to this entry</a><a href="#restaurants">Back to index</a></div>
             </div>
@@ -504,10 +502,10 @@ THIS SOFTWARE.
             <summary>
               <span class="place"><strong class="name">Delancey</strong><span class="area">Ballard</span></span>
               <span class="fees"><span><b>20%</b> on all checks, including pickup</span></span>
-              <span class="when"><span>Diner report · Dec 2025</span></span>
+              <span class="when"><span>Diner report · Dec 2025</span><span>Menu checked · Dec 2026</span></span>
             </summary>
             <div class="evidence">
-              <p>A customer paid the charge on a pickup pizza. Delancey’s menu says the staff working that day split it evenly.</p>
+              <p>A customer paid the charge on a pickup pizza. Delancey’s menu says the staff working that day split the full amount evenly. In August 2024, Eater Seattle reported that Delancey had replaced tipping with the charge.</p>
               <ul class="sources" aria-label="Sources for Delancey"><li><a href="https://www.reddit.com/r/Seattle/comments/1ps1x1d/service_charge_on_togopickup_order/">Diner’s pickup order</a></li><li><a href="https://www.delanceyseattle.com/">Delancey’s menu</a></li><li><a href="https://seattle.eater.com/2024/8/16/24222066/seattle-restaurant-minimum-wage-increase-2025-service-charges-rising-costs">Eater Seattle</a></li></ul>
               <div class="entry-nav"><a class="permalink" href="#delancey" aria-label="Link to the entry for Delancey">Link to this entry</a><a href="#restaurants">Back to index</a></div>
             </div>
@@ -703,7 +701,7 @@ THIS SOFTWARE.
               <span class="when"><span>Ordering page · Dec 2026</span></span>
             </summary>
             <div class="evidence">
-              <p>The Belltown ordering page includes the fee on all takeout orders and asks customers to skip the extra tip.</p>
+              <p>The Belltown ordering page includes the fee on all takeout orders and asks pickup customers to leave the tip field blank. It says the field also handles tips for DoorDash drivers.</p>
               <ul class="sources" aria-label="Sources for Kedai Makan"><li><a href="https://toast.app/r/kedai-makan-belltown-2234-1st-avenue/order">Belltown ordering page</a></li></ul>
               <div class="entry-nav"><a class="permalink" href="#kedai-makan" aria-label="Link to the entry for Kedai Makan">Link to this entry</a><a href="#restaurants">Back to index</a></div>
             </div>
